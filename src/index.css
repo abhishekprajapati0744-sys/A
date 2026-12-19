@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FBF8F2;
+  --color-cream: #F4EFE5;
+  --color-parchment: #EBE2D2;
+  --color-hairline: #DCD1BD;
+  --color-espresso: #2B1B0E;
+  --color-espresso-deep: #1E1208;
+  --color-umber: #3F2A17;
+  --color-sepia: #6B5744;
+  --color-gold: #9F7227;
+  --color-gold-deep: #7B5416;
+  --color-gold-soft: #DFBA73;
+  --color-gold-mist: #EFE5CE;
+
+  --font-display: "Cinzel", "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FBF8F2;
+    color: #2B1B0E;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #FBF8F2;
+    color: #2B1B0E;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9F7227;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth print styles for official chamber profile & case summaries */
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1c1208 !important;
+  }
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
